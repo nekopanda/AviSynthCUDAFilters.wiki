@@ -1,4 +1,3 @@
-# KFM
 KFM(KFM.dll)は、Amatsukaze用に実装したフィルタ郡。以下の機能のフィルタがある。
 
 * QTGMCの補間
@@ -131,8 +130,6 @@ KRemoveCombeCheckデバッグ用フィルタ。２つのKRemoveCombeの結果が
 * bool show = false
   * 判定結果を左上に表示する
 
-## 以下３つのフィルタは画素値に関する値は8bit基準の値を入れると高ビットでも自動スケールするようになっている。floatなので小数点以下も有効であることに注意。
-
 ## KTemporalNR(clip, int "dist", float "thresh")
 時間軸平均化フィルタ
 * CUDA対応: Yes
@@ -140,7 +137,7 @@ KRemoveCombeCheckデバッグ用フィルタ。２つのKRemoveCombeの結果が
   * ソースクリップ
 * int dist = 3
   * 最大参照フレーム距離。参照フレーム数はソースフレームも含めてdist * 2  + 1枚。
-* float thresh = 1
+* float thresh = 1※
   * 平均化対象画素しきい値。1にするとソース画素と±1の画素のみを加算して平均化する
 
 ## KDeband(clip, int "range", float "thresh", int "sample", bool "blur_first")
@@ -150,7 +147,7 @@ AviUtlのバンディング低減フィルタを移植
   * ソースクリップ
 * int range = 25
   * オリジナルのrangeに相当
-* float thresh = 1
+* float thresh = 1※
   * オリジナルのY,Cb,Crに相当。Y,Cb,Crで同じ値しか設定できない。値は、オリジナルのスケールは適用されず、8bit画素値でのしきい値で指定する。8bitソースに対しては1を設定すればだいたいOK
 * int sample = 1
   * オリジナルのsampleに相当
@@ -164,7 +161,7 @@ AviUtlのエッジレベル調整を移植
   * ソースクリップ
 * int str = 10
   * オリジナルの「特性」に相当
-* float thrs = 10
+* float thrs = 10※
   * オリジナルの「閾値」に相当。ただし、スケールは8bit画素値でのしきい値となっているので、オリジナルの25はだいたい10に相当。
 * int repair = 0
   * 0でオリジナルと同等の処理。>0で新アルゴリズム処理。
@@ -172,3 +169,4 @@ AviUtlのエッジレベル調整を移植
 * bool show = false
   * エッジ判定を出力。repair>0の場合は、"(repair + 1) / 2" 回のうち、最後のフィルタ適用で判定されたエッジが出力される。
 
+※8bit基準の値を入れると高ビットでも自動スケールするようになっている。floatなので小数点以下も有効であることに注意。
