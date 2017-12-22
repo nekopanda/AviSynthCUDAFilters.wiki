@@ -63,7 +63,7 @@ KFMFrameAnalyzeデバッグ用フィルタ。２つのKFMFrameAnalyzeの結果�
 		
 ## KFMCycleAnalyze(clip, clip, float "lscale", float "costth")
 KFMFrameAnalyzeの結果から、プルダウンパターンをサイクルごとに判定
-* CUDA対応: No
+* CUDA対応: ***No***
 * clip
   * KFMFrameAnalyzeクリップ
 * clip
