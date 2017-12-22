@@ -108,7 +108,7 @@ KRemoveCombeで出力されたコーミングブロックを表示する
   * KRemoveCombeクリップ
 	
 ## KRemoveCombeCheck(clip, clip)
-KRemoveCombeCheckデバッグ用フィルタ。２つのKRemoveCombeの結果が一致することチェックする。
+KRemoveCombeデバッグ用フィルタ。２つのKRemoveCombeの結果が一致することチェックする。
 * CUDA対応: No
 * clip
   * KRemoveCombeクリップA
