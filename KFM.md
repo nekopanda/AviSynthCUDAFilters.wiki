@@ -155,7 +155,7 @@ AviUtlのバンディング低減フィルタを移植
 * bool blur_first = false
   * オリジナルの「ブラー処理を先に」に相当
 
-## KEdgeLevel(clip, int "str", float "thrs", int "repair", bool "show")
+## KEdgeLevel(clip, int "str", float "thrs", int "repair", bool "uv", bool "show")
 AviUtlのエッジレベル調整を移植
 * CUDA対応: Yes
 * clip
@@ -167,6 +167,8 @@ AviUtlのエッジレベル調整を移植
 * int repair = 0
   * 0でオリジナルと同等の処理。>0で新アルゴリズム処理。
   * 新アルゴリズム: "(repair + 1) / 2" 回エッジレベル調整フィルタを掛けて、repair 回Repair(mode=3)相当の処理で適用する。エッジレベル調整は、対象ピクセルから甘いエッジのみ適用するよう修正されたアルゴリズムが適用される。
+* bool uv = false
+  * falseでオリジナルと同等。trueでchroma成分も処理。
 * bool show = false
   * エッジ判定を出力。repair>0の場合は、"(repair + 1) / 2" 回のうち、最後のフィルタ適用で判定されたエッジが出力される。（CUDA非対応）
 
