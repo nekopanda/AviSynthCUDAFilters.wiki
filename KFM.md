@@ -127,9 +127,11 @@ KRemoveCombeデバッグ用フィルタ。２つのKRemoveCombeの結果が一�
 * float thswitch = 0.8
   * 60pと24pを切り替えるしきい値。KFMCycleAnalyzeが出力する24pコスト（大きいほど24pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24pフレームを出力する。
 * float thpatch = 40
-  * 24p判定されたフレームにおいて、KRemoveCombeクリップの残存コーミング値がこの値以上のピクセルは、60pフレームから取得される。
+  * 24p判定されたフレームで、KRemoveCombeクリップの残存コーミング値がこの値以上のピクセルは、60pフレームから取得される。
 * bool show = false
   * 判定結果を左上に表示する（CUDA非対応）
+* bool showflag = false
+  * 24p判定されたフレームで、60pフレームから取得される部分を青く表示する。
 
 ## KTemporalNR(clip, int "dist", float "thresh")
 時間軸平均化フィルタ
