@@ -34,11 +34,25 @@ KAnalyzeStaticの結果を元に、QTGMCの出力とソースをマージする�
 * clip
   * KAnalyzeStaticクリップ
 
-## KFMFrameAnalyze(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
-フレームごとのフィールドマッチング値を計算
+## KFMPad(clip)
+解析用にpaddingしたクリップ（KFMSuper等の入力に必要）
 * CUDA対応: Yes
 * clip
-  * マッチングを計算するソースクリップ
+  * ソースクリップ
+
+## KFMSuper(clip, clip)
+フィールドマッチング解析クリップ（KPreCycleAnalyze等の入力に必要）
+* CUDA対応: Yes
+* clip
+  * ソースクリップ
+* clip
+  * ソースクリップをKFMPadしたクリップ
+
+## KPreCycleAnalyze(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
+フレームごとのフィールドマッチング値を計算（旧バージョンのKFMFrameAnalyzeに相当するフィルタ）
+* CUDA対応: Yes
+* clip
+  * KFMSuperクリップ
 * int threshMY = 15
   * Y成分の動きしきい値
 * int threshSY = 7
@@ -48,30 +62,26 @@ KAnalyzeStaticの結果を元に、QTGMCの出力とソースをマージする�
 * int threshSC = 8
   * Chroma成分の縞しきい値
 
-## KFMFrameAnalyzeShow(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
-KFMFrameAnalyzeの可視化デバッグ用フィルタ。計算はKFMFrameAnalyzeと同じだが、可視化されたクリップを出力する。
+## KFMSuperShow(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
+KFMSuperの可視化デバッグ用フィルタ。計算はKPreCycleAnalyzeと同じだが、可視化されたクリップを出力する。
 * CUDA対応: No
-* 引数はKFMFrameAnalyzeと同じなので説明は省略
-
-## KFMFrameAnalyzeCheck(clip, clip)
-KFMFrameAnalyzeデバッグ用フィルタ。２つのKFMFrameAnalyzeの結果が一致することチェックする。
-* CUDA対応: No
-* clip
-  * KFMFrameAnalyzeクリップA
-* clip
-  * KFMFrameAnalyzeクリップB
-		
-## KFMCycleAnalyze(clip, clip, float "lscale", float "costth")
-KFMFrameAnalyzeの結果から、プルダウンパターンをサイクルごとに判定
+* 引数はKPreCycleAnalyzeと同じなので説明は省略
+	
+## KFMCycleAnalyze(clip, clip, float "lscale", float "costth", float "adj2224", float "adj30")
+KPreCycleAnalyzeの結果から、プルダウンパターンをサイクルごとに判定
 * CUDA対応: ***No***
 * clip
-  * KFMFrameAnalyzeクリップ
+  * KPreCycleAnalyzeクリップ
 * clip
   * ソースクリップ
 * float lscale = 5.0
   * 大きい縞（KFMFrameAnalyzeで縞しきい値の3倍以上ある縞）を加味するときの係数。大きいほど「大きい縞」を重要視する。
 * float costth = 1.0
   * 24p判定コスト閾値。大きいと判定が厳しくなり、コストの数値が大きくなる
+* float adj2224 = 0.5
+  * 縞なし24fpsの重み付け（数値を大きくすると縞なし24fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
+* float adj30 = 0.5
+  * 30fpsの重み付け（数値を大きくすると30fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
 
 ## KTelecine(clip, clip, bool "show")
 KFMCycleAnalyzeの結果から、ソースクリップをテレシネ変換する。
@@ -81,39 +91,67 @@ KFMCycleAnalyzeの結果から、ソースクリップをテレシネ変換す�
 * clip
   * KFMCycleAnalyzeクリップ
 * bool show = false
-  * 左上に判定結果を表示（CUDA非対応）
+  * 左上に判定結果を表示
 
-## KRemoveCombe(clip, float "thsmooth", float "smooth", bool "uv", bool "show", float "thcombe")
-しきい値以下のコーミング部分をフレーム内だけでコーミング除去し、しきい値を超えるコーミング部分は、何もせずにその位置を出力するフィルタ。小さいコーミングはフレーム内で除去し、大きいコーミングは、よりアグレッシブにインタレ解除されたクリップからマージするという使い方を想定。しきい値を大きくすれば、コーミングをブレンドにより完全に除去することもできる。コーミング残存判定結果は8x8ピクセルのブロックごとに、コーミング値が出力される。
+## KTelecineSuper(clip, clip)
+KFMCycleAnalyzeの結果から、KFMSuperクリップをテレシネ変換する。
 * CUDA対応: Yes
 * clip
-  * 入力クリップ
-* float thsmooth = 30
-  * コーミング判定しきい値。この値が小さいと、より広範囲をコーミングありと判定し、除去を試みる。
-* float smooth = 100
-  * コーミング除去する限界値。上下ピクセルとの色の差がこれを超えるピクセルはコーミング除去せずに残す。
-* bool uv = false
-  * コーミング判定にクロマ成分も見るかどうか
-* bool show = false
-  * コーミング残存判定結果で、コーミング値がthcombe以上のピクセルを表示する。（CUDA非対応）
-* float thcombe = 100
-  * show用のしきい値
+  * KFMSuperクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+
+## KSwitchFlag(clip, float "thY", float "thC")
+KTelecineクリップで縞が残った部分をbobクリップから貼り付けるためのフラグを作成
+* CUDA対応: Yes
+* clip
+  * KTelecineSuperクリップ
+* float thY = 40
+  * Y成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
+* float thC = 40
+  * UV成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
+
+## KContainsCombe(clip)
+KSwitchFlagクリップでbobクリップから貼り付ける部分があるかどうかを返すクリップ
+* CUDA対応: Yes
+* clip
+  * KSwitchFlagクリップ
+
+## KCombeMask(clip, clip)
+KSwitchFlagをマスク化するフィルタ
+* CUDA対応: Yes
+* clip
+  * ソースクリップ（画面サイズなどの情報だけ取得するのに使う）
+* clip
+  * KSwitchFlagクリップ
+
+## KRemoveCombe(clip, clip, float "thY", float "thC")
+しきい値以上の縞部分をブレンドにより縞除去する
+* CUDA対応: Yes
+* clip
+  * 24pクリップ
+* clip
+  * KTelecineSuperクリップ（縞判定に使う）
+* float thY= 6
+  * Y成分の縞判定しきい値。この値が小さいと、より広範囲を縞ありと判定し、除去する。
+* float thC= 6
+  * UV成分の縞判定しきい値。この値が小さいと、より広範囲を縞ありと判定し、除去する。
 		
-## KShowCombe(clip)
-KRemoveCombeで出力されたコーミングブロックを表示する
-* CUDA対応: No
+## KPatchCombe(clip, clip, clip, clip, clip)
+KTelecineクリップの縞部分をbobクリップに置き換え
+* CUDA対応: Yes
 * clip
-  * KRemoveCombeクリップ
-	
-## KRemoveCombeCheck(clip, clip)
-KRemoveCombeデバッグ用フィルタ。２つのKRemoveCombeの結果が一致することチェックする。
-* CUDA対応: No
+  * 24pクリップ
 * clip
-  * KRemoveCombeクリップA
+  * 60pクリップ
 * clip
-  * KRemoveCombeクリップB
-		
-## KFMSwitch(clip, clip, clip, clip, float "thresh", bool "show")
+  * KFMCycleAnalyzeクリップ
+* clip
+  * KCombeMaskクリップ
+* clip
+  * KContainsCombeクリップ
+
+## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", bool "show", bool "showflag")
 60pフレームと24pフレームを切り替える。出力は60p固定。
 * CUDA対応: Yes
 * clip
@@ -123,7 +161,11 @@ KRemoveCombeデバッグ用フィルタ。２つのKRemoveCombeの結果が一�
 * clip
   * KFMCycleAnalyzeクリップ
 * clip
-  * KRemoveCombeクリップ
+  * KCombeMaskクリップ
+* clip
+  * KContainsCombeクリップ
+* clip
+  * KDecombUCF60クリップ
 * float thswitch = 0.8
   * 60pと24pを切り替えるしきい値。KFMCycleAnalyzeが出力する24pコスト（大きいほど24pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24pフレームを出力する。
 * float thpatch = 40
