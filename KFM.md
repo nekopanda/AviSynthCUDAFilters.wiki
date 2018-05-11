@@ -168,8 +168,6 @@ KTelecineクリップの縞部分をbobクリップに置き換え
   * KDecombUCF60クリップ
 * float thswitch = 0.8
   * 60pと24pを切り替えるしきい値。KFMCycleAnalyzeが出力する24pコスト（大きいほど24pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24pフレームを出力する。
-* float thpatch = 40
-  * 24p判定されたフレームで、KRemoveCombeクリップの残存コーミング値がこの値以上のピクセルは、60pフレームから取得される。
 * bool show = false
   * 判定結果を左上に表示する（CUDA非対応）
 * bool showflag = false
