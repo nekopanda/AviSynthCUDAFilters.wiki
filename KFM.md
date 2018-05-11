@@ -53,13 +53,13 @@ KAnalyzeStaticの結果を元に、QTGMCの出力とソースをマージする�
 * CUDA対応: Yes
 * clip
   * KFMSuperクリップ
-* int threshMY = 15
+* int threshMY = 20
   * Y成分の動きしきい値
-* int threshSY = 7
+* int threshSY = 12
   * Y成分の縞しきい値
-* int threshMC = 20
+* int threshMC = 24
   * Chroma成分の動きしきい値
-* int threshSC = 8
+* int threshSC = 16
   * Chroma成分の縞しきい値
 
 ## KFMSuperShow(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
@@ -76,11 +76,11 @@ KPreCycleAnalyzeの結果から、プルダウンパターンをサイクルご�
   * ソースクリップ
 * float lscale = 5.0
   * 大きい縞（KFMFrameAnalyzeで縞しきい値の3倍以上ある縞）を加味するときの係数。大きいほど「大きい縞」を重要視する。
-* float costth = 1.0
+* float costth = 1.5
   * 24p判定コスト閾値。大きいと判定が厳しくなり、コストの数値が大きくなる
 * float adj2224 = 0.5
   * 縞なし24fpsの重み付け（数値を大きくすると縞なし24fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
-* float adj30 = 0.5
+* float adj30 = 0.7
   * 30fpsの重み付け（数値を大きくすると30fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
 
 ## KTelecine(clip, clip, bool "show")
@@ -106,9 +106,9 @@ KTelecineクリップで縞が残った部分をbobクリップから貼り付�
 * CUDA対応: Yes
 * clip
   * KTelecineSuperクリップ
-* float thY = 40
+* float thY = 60
   * Y成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
-* float thC = 40
+* float thC = 80
   * UV成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
 
 ## KContainsCombe(clip)
@@ -172,7 +172,7 @@ KTelecineクリップの縞部分をbobクリップに置き換え
   * 30pのKContainsCombeクリップ
 * clip
   * KDecombUCF60クリップ
-* float thswitch = 0.8
+* float thswitch = 3.0
   * 60pと24p/30pを切り替えるしきい値。KFMCycleAnalyzeが出力する24p/30pコスト（大きいほど24p/30pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24p/30pフレームを出力する。
 * bool show = false
   * 判定結果を左上に表示する（CUDA非対応）
