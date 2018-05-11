@@ -157,13 +157,19 @@ KTelecineクリップの縞部分をbobクリップに置き換え
 * clip
   * 60pクリップ
 * clip
-  * 24pクリップ
-* clip
   * KFMCycleAnalyzeクリップ
 * clip
-  * KCombeMaskクリップ
+  * 24pクリップ
 * clip
-  * KContainsCombeクリップ
+  * 24pのKCombeMaskクリップ
+* clip
+  * 24pのKContainsCombeクリップ
+* clip
+  * 30pクリップ
+* clip
+  * 30pのKCombeMaskクリップ
+* clip
+  * 30pのKContainsCombeクリップ
 * clip
   * KDecombUCF60クリップ
 * float thswitch = 0.8
