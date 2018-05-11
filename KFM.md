@@ -129,7 +129,7 @@ KSwitchFlagをマスク化するフィルタ
 しきい値以上の縞部分をブレンドにより縞除去する
 * CUDA対応: Yes
 * clip
-  * 24pクリップ
+  * KPadした24pクリップ
 * clip
   * KTelecineSuperクリップ（縞判定に使う）
 * float thY= 6
