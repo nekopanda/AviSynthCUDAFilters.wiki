@@ -57,7 +57,7 @@ DecombUCFのパラメータクリップ
 * float y1, y2, y3, y4, y5, x1, x2, x3, x4, x5
   * スコア計算パラメータ
 
-## KDecombUCF(clip, clip, clip, clip, clip, clip)
+## KDecombUCF(clip, clip, clip, clip, clip, clip "nr")
 24pクリップを分析して24pクリップに適用するフィルタ（オリジナルと同等）
 * CUDA対応: Yes
 * clip
@@ -65,7 +65,51 @@ DecombUCFのパラメータクリップ
 * clip
   * KDecombUCFParamクリップ
 * clip
-  * 
+  * KAnalyzeNoiseクリップ
+* clip
+  * bobクリップ（次のフィールドが汚いとき用）
+* clip
+  * bobクリップ（前のフィールドが汚いとき用）
+* clip "nr"
+  * NRクリップ（オプション）
+
+## KDecombUCF24(clip, clip, clip, clip, clip, clip "nr")
+60iクリップを分析して24pクリップに適用するフィルタ
+* CUDA対応: Yes
+* clip
+  * 適用対象24pクリップ
+* clip
+  * KDecombUCFParamクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+* clip
+  * KAnalyzeNoiseクリップ
+* clip
+  * bobクリップ（次のフィールドが汚いとき用）
+* clip
+  * bobクリップ（前のフィールドが汚いとき用）
+* clip "nr"
+  * NRクリップ（オプション）
+
+## KDecombUCF60(clip, clip, clip, clip, clip, clip "nr", float "sc_thresh", float "dup_factor")
+60iクリップを分析して60pクリップに適用するフィルタ。基本的に、ソースをDoubleWeaveした各フレームに対してDecombUCFによるノイズ判定を行い、汚いと判定されたフィールドに対応するフレームが置き換え対象となる。さらに条件として、置き換え対象フレームがシーンチェンジ前後である、かつ、置き換えに使用するフレームの前or後が静止している場合のみ、置き換える。
+* CUDA対応: Yes
+* clip
+  * 適用対象60pクリップ
+* clip
+  * KDecombUCFParamクリップ
+* clip
+  * KAnalyzeNoiseクリップ
+* clip
+  * bobクリップ（次のフィールドが汚いとき用）
+* clip
+  * bobクリップ（前のフィールドが汚いとき用）
+* clip "nr"
+  * NRクリップ（オプション）
+* float sc_thresh = 256
+  * 置き換え対象フレームの前後がシーンチェンジかどうかの判定しきい値。小さくすると、より多くのフレームをシーンチェンジとみなすようになる。
+* float dup_factor = 2.5
+  * 置き換えに使用するフレームの前後が静止しているかどうかを判定するしきい値。小さくすると、より多くのフレームを静止しているとみなすようになる。
 
 例
 ```
