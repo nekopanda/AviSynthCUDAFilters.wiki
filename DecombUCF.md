@@ -73,6 +73,11 @@ DecombUCFのパラメータクリップ
 * clip "nr"
   * NRクリップ（オプション）
 
+例
+```
+TODO
+```
+
 ## KDecombUCF24(clip, clip, clip, clip, clip, clip "nr")
 60iクリップを分析して24pクリップに適用するフィルタ
 * CUDA対応: Yes
@@ -90,6 +95,11 @@ DecombUCFのパラメータクリップ
   * bobクリップ（前のフィールドが汚いとき用）
 * clip "nr"
   * NRクリップ（オプション）
+
+例
+```
+TODO
+```
 
 ## KDecombUCF60(clip, clip, clip, clip, clip, clip "nr", float "sc_thresh", float "dup_factor")
 60iクリップを分析して60pクリップに適用するフィルタ。基本的に、ソースをDoubleWeaveした各フレームに対してDecombUCFによるノイズ判定を行い、汚いと判定されたフィールドに対応するフレームが置き換え対象となる。さらに条件として、置き換え対象フレームがシーンチェンジ前後である、かつ、置き換えに使用するフレームの前or後が静止している場合のみ、置き換える。
