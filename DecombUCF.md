@@ -1,8 +1,30 @@
 KFM(KFM.dll)のシーンチェンジ周辺のフレーム置き換えフィルタ
 
+## KNoiseClip(clip, clip, int "nmin_y", int "range_y", int "nmin_uv", int "range_uv")
+DecombUCF用ノイズ解析前処理フィルタ
+* clip
+  * ソースクリップ
+* clip
+  * ノイズ検出用クリップ（ソースクリップにガウシアンフィルタ等を掛けたクリップ）
+* int nmin_y = 1
+* int range_y = 128
+* int nmin_uv = 1
+* int range_uv = 128
+
+## KAnalyzeNoise(clip, clip, clip "pad")
+DecombUCF用ノイズ解析フィルタ
+* CUDA対応: Yes
+* clip
+  * ソースクリップ
+* clip
+  * KNoiseClipクリップ
+* clip "pad"
+  * KFMPadクリップ
+
+
 ## KDecombUCFParam(int "chroma", float "fd_thresh", int "th_mode", float "off_t", float "off_b", float "namax_thresh", float "namax_diff", float "nrt1y", float "nrt2y", float "nrt2x", float "nrw", bool "show", float "y1", float "y2", float "y3", float "y4", float "y5", float "x1", float "x2", float "x3", float "x4", float "x5")
 DecombUCFのパラメータクリップ
-
+* CUDA対応: -
 * int chroma = 1
   * [0-2] #(0:Y),(1:UV),(2:YUV) for noise detection
 * float fd_thresh = 128
@@ -34,3 +56,27 @@ DecombUCFのパラメータクリップ
   * デバッグ用表示をオンにする（実際の挙動は各フィルタによって異なる）
 * float y1, y2, y3, y4, y5, x1, x2, x3, x4, x5
   * スコア計算パラメータ
+
+## KDecombUCF(clip, clip, clip, clip, clip, clip)
+24pクリップを分析して24pクリップに適用するフィルタ（オリジナルと同等）
+* CUDA対応: Yes
+* clip
+  * 適用対象24pクリップ
+* clip
+  * KDecombUCFParamクリップ
+* clip
+  * 
+
+例
+```
+srcpath = "..."
+src = LWLibavVideoSource(srcpath,dominance=1,repeat=True).OnCPU(2)
+bob = src.KTGMC(Preset="Faster")
+before = src.KTGMC(Preset="Faster", PrevGlobals="Reuse", useFlag=1)
+after = src.KTGMC(Preset="Faster", PrevGlobals="Reuse", useFlag=2)
+fields = src.SeparateFields().Crop(4,4,-4,-4).Align()
+noise = fields.KGaussResize(p=2.5)
+noise = src.KAnalyzeNoise(fields.KNoiseClip(noise), src.KFMSuper()).OnCUDA(2)
+param = KDecombUCFParam()
+bob.KDecombUCF60(param, noise, before, after)
+```
