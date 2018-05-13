@@ -77,6 +77,5 @@ after = src.KTGMC(Preset="Faster", PrevGlobals="Reuse", useFlag=2)
 fields = src.SeparateFields().Crop(4,4,-4,-4).Align()
 noise = fields.KGaussResize(p=2.5)
 noise = src.KAnalyzeNoise(fields.KNoiseClip(noise), src.KFMPad()).OnCUDA(2)
-param = KDecombUCFParam()
-bob.KDecombUCF60(param, noise, before, after).OnCUDA(2)
+bob.KDecombUCF60(KDecombUCFParam(), noise, before, after).OnCUDA(2)
 ```
