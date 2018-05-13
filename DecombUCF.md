@@ -6,7 +6,31 @@ DecombUCFのパラメータクリップ
 * int chroma = 1
   * [0-2] #(0:Y),(1:UV),(2:YUV) for noise detection
 * float fd_thresh = 128
-  * 
+  * [0-] #threshold of FieldDiff #fd_thresh = FieldDiff * 100 / (Width * Height)
 * int th_mode = 0
-  * 
-* (TODO:)
+  * [1-2:debug][3-7:normal][8-10:restricted] #preset of diff threshold. you can also specify threshold by x1-x5 y1-y5(need th_mode=0).
+* float off_t = 0
+  * offset for diff threshold of top field (first field, top,diff<0)
+* float off_b = 0
+  * offset for diff threshold of bottom field (second field, botom, 0<diff)
+
+* reverse (chroma=0のみで機能。ノイズ量の絶対値が多過ぎる場合、映像効果と考えノイズの大きいフィールドを残す(小さいほうはブロックノイズによる平坦化))
+  * int namax_thresh = 82
+    * 82 #MX:90 #[0-256] #disabled with chroma=1 #upper limit of max noise for Noise detaction (75-80-83)
+  * int namax_diff = 38
+    * 30-40 #disabled with chroma=1  #If average noise >= namax_thresh,  use namax_diff as diff threshold.
+
+* NR
+  * float nrt1y  = 28
+    * 28-29-30 #threshold for nr
+  * float nrt2y = 36
+    * 36-36.5-37 #exclusion range
+  * float nrt2x = 53.5
+    * 53-54-55 #exclusion range
+  * float nrw = 2
+    * 1-2 #diff weight for nr threshold
+
+* bool show = false
+  * デバッグ用表示をオンにする（実際の挙動は各フィルタによって異なる）
+* float y1, y2, y3, y4, y5, x1, x2, x3, x4, x5
+  * スコア計算パラメータ
