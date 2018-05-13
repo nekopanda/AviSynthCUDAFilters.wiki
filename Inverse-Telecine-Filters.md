@@ -1,0 +1,146 @@
+KFM(KFM.dll)の逆テレシネ関連フィルタ
+
+## KFMPad(clip)
+解析用にpaddingしたクリップ（KFMSuper等の入力に必要）
+* CUDA対応: Yes
+* clip
+  * ソースクリップ
+
+## KFMSuper(clip, clip)
+フィールドマッチング解析クリップ（KPreCycleAnalyze等の入力に必要）
+* CUDA対応: Yes
+* clip
+  * ソースクリップ
+* clip
+  * ソースクリップをKFMPadしたクリップ
+
+## KPreCycleAnalyze(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
+フレームごとのフィールドマッチング値を計算（旧バージョンのKFMFrameAnalyzeに相当するフィルタ）
+* CUDA対応: Yes
+* clip
+  * KFMSuperクリップ
+* int threshMY = 20
+  * Y成分の動きしきい値
+* int threshSY = 12
+  * Y成分の縞しきい値
+* int threshMC = 24
+  * Chroma成分の動きしきい値
+* int threshSC = 16
+  * Chroma成分の縞しきい値
+
+## KFMSuperShow(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
+KFMSuperの可視化デバッグ用フィルタ。計算はKPreCycleAnalyzeと同じだが、可視化されたクリップを出力する。
+* CUDA対応: No
+* 引数はKPreCycleAnalyzeと同じなので説明は省略
+	
+## KFMCycleAnalyze(clip, clip, float "lscale", float "costth", float "adj2224", float "adj30")
+KPreCycleAnalyzeの結果から、プルダウンパターンをサイクルごとに判定
+* CUDA対応: ***No***
+* clip
+  * KPreCycleAnalyzeクリップ
+* clip
+  * ソースクリップ
+* float lscale = 5.0
+  * 大きい縞（KFMFrameAnalyzeで縞しきい値の3倍以上ある縞）を加味するときの係数。大きいほど「大きい縞」を重要視する。
+* float costth = 1.5
+  * 24p判定コスト閾値。大きいと判定が厳しくなり、コストの数値が大きくなる
+* float adj2224 = 0.5
+  * 縞なし24fpsの重み付け（数値を大きくすると縞なし24fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
+* float adj30 = 0.7
+  * 30fpsの重み付け（数値を大きくすると30fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
+
+## KTelecine(clip, clip, bool "show")
+KFMCycleAnalyzeの結果から、ソースクリップをテレシネ変換する。
+* CUDA対応: Yes
+* clip
+  * ソースクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+* bool show = false
+  * 左上に判定結果を表示
+
+## KTelecineSuper(clip, clip)
+KFMCycleAnalyzeの結果から、KFMSuperクリップをテレシネ変換する。
+* CUDA対応: Yes
+* clip
+  * KFMSuperクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+
+## KSwitchFlag(clip, float "thY", float "thC")
+KTelecineクリップで縞が残った部分をbobクリップから貼り付けるためのフラグを作成
+* CUDA対応: Yes
+* clip
+  * KTelecineSuperクリップ
+* float thY = 60
+  * Y成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
+* float thC = 80
+  * UV成分の縞閾値（大きいと縞判定部分が小さくなり、小さいと大きくなる）
+
+## KContainsCombe(clip)
+KSwitchFlagクリップでbobクリップから貼り付ける部分があるかどうかを返すクリップ
+* CUDA対応: Yes
+* clip
+  * KSwitchFlagクリップ
+
+## KCombeMask(clip, clip)
+KSwitchFlagをマスク化するフィルタ
+* CUDA対応: Yes
+* clip
+  * ソースクリップ（画面サイズなどの情報だけ取得するのに使う）
+* clip
+  * KSwitchFlagクリップ
+
+## KRemoveCombe(clip, clip, float "thY", float "thC")
+しきい値以上の縞部分をブレンドにより縞除去する
+* CUDA対応: Yes
+* clip
+  * KFMPadした24pクリップ
+* clip
+  * KTelecineSuperクリップ（縞判定に使う）
+* float thY= 6
+  * Y成分の縞判定しきい値。この値が小さいと、より広範囲を縞ありと判定し、除去する。
+* float thC= 6
+  * UV成分の縞判定しきい値。この値が小さいと、より広範囲を縞ありと判定し、除去する。
+		
+## KPatchCombe(clip, clip, clip, clip, clip)
+KTelecineクリップの縞部分をbobクリップに置き換え
+* CUDA対応: Yes
+* clip
+  * 24pクリップ
+* clip
+  * 60pクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+* clip
+  * KCombeMaskクリップ
+* clip
+  * KContainsCombeクリップ
+
+## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", bool "show", bool "showflag")
+60pフレームと24pフレームを切り替える。出力は60p固定。
+* CUDA対応: Yes
+* clip
+  * 60pクリップ
+* clip
+  * KFMCycleAnalyzeクリップ
+* clip
+  * 24pクリップ
+* clip
+  * 24pのKCombeMaskクリップ
+* clip
+  * 24pのKContainsCombeクリップ
+* clip
+  * 30pクリップ
+* clip
+  * 30pのKCombeMaskクリップ
+* clip
+  * 30pのKContainsCombeクリップ
+* clip
+  * KDecombUCF60クリップ
+* float thswitch = 3.0
+  * 60pと24p/30pを切り替えるしきい値。KFMCycleAnalyzeが出力する24p/30pコスト（大きいほど24p/30pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24p/30pフレームを出力する。
+* bool show = false
+  * 判定結果を左上に表示する（CUDA非対応）
+* bool showflag = false
+  * 24p/30p判定されたフレームで、60pフレームから取得される部分を青く表示する。
