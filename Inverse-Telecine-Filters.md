@@ -143,9 +143,9 @@ KTelecineクリップの縞部分をbobクリップに置き換え
 * bool gentime= false
   * trueの場合、映像クリップではなく、VFRフレーム情報クリップを返す。入力（パラメータ）クリップはCUDA可だが、返すクリップはCUDA不可
 * bool show = false
-  * 判定結果を左上に表示する（CUDA非対応）
+  * 判定結果を左上に表示する
 * bool showflag = false
-  * 24p/30p判定されたフレームで、60pフレームから取得される部分を青く表示する。
+  * 24p/30p判定されたフレームで、60pフレームから取得される部分を青く表示する。（CUDA非対応）
 
 ## AMTVFRShow(clip, clip)
 VFRフレーム情報クリップを表示する。
