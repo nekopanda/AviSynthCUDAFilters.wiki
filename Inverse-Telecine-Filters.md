@@ -50,7 +50,7 @@ KPreCycleAnalyzeの結果から、プルダウンパターンをサイクルご�
   * 30fpsの重み付け（数値を大きくすると30fpsパターンが選ばれにくくなり、小さいと選ばれやすくなる）
 
 ## KTelecine(clip, clip, bool "show")
-KFMCycleAnalyzeの結果から、ソースクリップをテレシネ変換する。
+KFMCycleAnalyzeの結果から、ソースクリップを逆テレシネ変換する。
 * CUDA対応: Yes
 * clip
   * ソースクリップ
@@ -60,7 +60,7 @@ KFMCycleAnalyzeの結果から、ソースクリップをテレシネ変換す�
   * 左上に判定結果を表示
 
 ## KTelecineSuper(clip, clip)
-KFMCycleAnalyzeの結果から、KFMSuperクリップをテレシネ変換する。
+KFMCycleAnalyzeの結果から、KFMSuperクリップを逆テレシネ変換する。
 * CUDA対応: Yes
 * clip
   * KFMSuperクリップ
