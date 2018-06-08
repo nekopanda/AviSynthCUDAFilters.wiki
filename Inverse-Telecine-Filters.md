@@ -127,7 +127,7 @@ KTelecineクリップの縞部分をbobクリップに置き換え
 * clip
   * KContainsCombeクリップ
 
-## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", bool "gentime", bool "show", bool "showflag")
+## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", int "mode", bool "show", bool "showflag")
 60pフレームと24pフレームを切り替える。出力は60p固定。
 * CUDA対応: Yes
 * clip
@@ -150,17 +150,12 @@ KTelecineクリップの縞部分をbobクリップに置き換え
   * KDecombUCF60クリップ
 * float thswitch = 3.0
   * 60pと24p/30pを切り替えるしきい値。KFMCycleAnalyzeが出力する24p/30pコスト（大きいほど24p/30pでない可能性が高い）を元に、しきい値を超えるサイクルは60pフレーム、しきい値以下のサイクルは24p/30pフレームを出力する。
-* bool gentime= false
-  * trueの場合、映像クリップではなく、VFRフレーム情報クリップを返す。入力（パラメータ）クリップはCUDA可だが、返すクリップはCUDA不可
+* int mode = 0
+  * 0: 通常出力
+  * 1: フレームにフレーム継続時間を付加して出力(VFR用)
+  * 2: フレーム継続時間のみ出力(VFR用)
+  * デフォルト: 0
 * bool show = false
   * 判定結果を左上に表示する
 * bool showflag = false
   * 24p/30p判定されたフレームで、60pフレームから取得される部分を青く表示する。（CUDA非対応）
-
-## AMTVFRShow(clip, clip)
-VFRフレーム情報クリップを表示する。
-* CUDA対応: Yes
-* clip
-  * 60pクリップ
-* clip
-  * VFRフレーム情報クリップ（gentime=trueのKFMSwitchクリップ）
