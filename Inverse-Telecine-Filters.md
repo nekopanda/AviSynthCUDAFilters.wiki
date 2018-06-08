@@ -14,6 +14,16 @@ KFM(KFM.dll)の逆テレシネ関連フィルタ
 * clip
   * ソースクリップをKFMPadしたクリップ
 
+## KCleanSuper(clip, int "thY", int "thC")
+KFMSuperから動きのない部分の縞を削除する
+* CUDA対応: Yes
+* clip
+  * KFMSuperクリップ
+* int thY = 10
+  * 縞を消すY成分の動きしきい値
+* int thC = 8
+  * 縞を消すChroma成分の動きしきい値
+
 ## KPreCycleAnalyze(clip, int "threshMY", int "threshSY", int "threshMC", int "threshSC")
 フレームごとのフィールドマッチング値を計算（旧バージョンのKFMFrameAnalyzeに相当するフィルタ）
 * CUDA対応: Yes
