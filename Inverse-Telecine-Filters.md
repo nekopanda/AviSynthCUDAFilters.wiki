@@ -42,7 +42,31 @@ KFMSuperから動きのない部分の縞を削除する
 KFMSuperの可視化デバッグ用フィルタ。計算はKPreCycleAnalyzeと同じだが、可視化されたクリップを出力する。
 * CUDA対応: No
 * 引数はKPreCycleAnalyzeと同じなので説明は省略
-	
+
+## KFMDumpFM(clip, string "filepath")
+KPreCycleAnalyzeの結果をファイル出力。最後のフレームを出力するとファイル出力が完了する。
+* CUDA対応: No
+* clip
+  * KPreCycleAnalyzeクリップ
+* string filepath = "kfm.txt"
+  * 出力ファイルパス
+
+出力はテキストファイルで以下の形式
+```
+#shima,large shima,move
+<shima>,<large shima>,<move>
+<shima>,<large shima>,<move>
+...
+```
+N行目のshimaとlarge shimaは、ソースをDoubleWeave()したクリップのN番目のフレームの縞度合い。large shimaの方はしきい値がshimaの3倍で判定された大きな（よりはっきりした）縞の数。
+N行目のmoveは、ソースをSeparateFields()したクリップのN番目のフレームとN+2番目のフレームの差分。
+
+使用例
+```
+LWLibavVideoSource(srcpath,dominance=1,repeat=True).OnCPU(4)
+KFMSuper(KFMPad()).KCleanSuper().KPreCycleAnalyze().OnCUDA(4).KFMDumpFM()
+```
+
 ## KFMCycleAnalyze(clip, clip, int "mode", float "lscale", float "costth", float "adj2224", float "adj30", int "range", float "thresh", int "past", float "th60", float "th24", float "rel24", string "filepath", int "debug")
 KPreCycleAnalyzeの結果から、プルダウンパターンをサイクルごとに判定
 * CUDA対応: ***No***
