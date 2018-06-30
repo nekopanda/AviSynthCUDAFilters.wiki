@@ -64,7 +64,7 @@ N行目のmoveは、ソースをSeparateFields()したクリップのN番目の�
 使用例
 ```
 LWLibavVideoSource(srcpath,dominance=1,repeat=True).OnCPU(4)
-KFMSuper(KFMPad()).KCleanSuper().KPreCycleAnalyze().OnCUDA(4).KFMDumpFM()
+KFMSuper(KFMPad()).KCleanSuper().KPreCycleAnalyze().OnCUDA(4).KFMDumpFM("kfm_dump.txt")
 ```
 
 ## KFMCycleAnalyze(clip, clip, int "mode", float "lscale", float "costth", float "adj2224", float "adj30", int "range", float "thresh", int "past", float "th60", float "th24", float "rel24", string "filepath", int "debug")
