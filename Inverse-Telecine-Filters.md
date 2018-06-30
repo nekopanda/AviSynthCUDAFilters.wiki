@@ -58,7 +58,7 @@ KPreCycleAnalyzeの結果をファイル出力。最後のフレームを出力�
 <shima>,<large shima>,<move>
 ...
 ```
-N行目（最初のコメント行は除く）のshimaとlarge shimaは、ソースをDoubleWeave()したクリップのN番目のフレームの縞の数。large shimaの方はしきい値がshimaの3倍で判定された大きな（よりはっきりした）縞の数。
+N行目（最初のコメント行は除く）のshimaとlarge shimaは、ソースをDoubleWeave()したクリップのN番目のフレームの縞の数。large shimaの方はしきい値がshimaの3倍で判定された大きな（=よりはっきりした）縞の数。
 N行目のmoveは、ソースをSeparateFields()したクリップのN番目のフレームとN+2番目のフレームの差分。
 
 使用例
