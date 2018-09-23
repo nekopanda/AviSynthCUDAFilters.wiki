@@ -51,6 +51,6 @@ FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)も同様にソース�
   - trueにすると、直前のBフレーム以外のフレームのQP値をフレームデータに変換する。（falseだと、Bフレームも含めそのフレームのQP値）
 
 ## FrameType(clip)
-フレームタイプを返す。ScriptClip等で使う実行時フィルタである。タイプはFFmpegの[AVPictureType](https://www.ffmpeg.org/doxygen/4.0/avutil_8h_source.html#l00272)に準拠。(I=1,P=2,B=3)
+I,P,B等のフレームタイプを返す。ScriptClip等で使う実行時フィルタである。タイプはFFmpegの[AVPictureType](https://www.ffmpeg.org/doxygen/4.0/avutil_8h_source.html#l00272)に準拠。(I=1,P=2,B=3)
 
 ※これらのフィルタはAmatsukazeのAMTSourceが返すフレームのプロパティに依存しているので、AmatsukazeのAMTSourceが返すクリップ以外では使えないことに注意
