@@ -5,7 +5,7 @@
 
 デブロッキングアルゴリズムは[JPEG Post-Processing](http://www.utdallas.edu/~aria/mcl/post/)で紹介されているもので、FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)やAviSynthの[SmoothD](http://avisynth.nl/index.php/SmoothD)と同じアルゴリズムのフィルタである。
 
-[SmoothD](http://avisynth.nl/index.php/SmoothD)との違いは、quantを全体に一律に適用するのではなく、MPEG2ソースのQPテーブルから値を取得して適用するところ。[元論文](http://www.utdallas.edu/~aria/papers/vlsisp99.pdf)では、quantはソースと同じ値にするのが最もきれいになると述べられており、FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)はそのように実装されているが、AviSynthのSmoothDやその派生フィルタは、ソースのQP値を使わないで一律に適用してしまうため、いわば"不完全なフィルタ"となっている。KDeblockは、ソースのQP値を使って圧縮具合に応じて適用する強さを変える"完全なフィルタ"となっている。
+[SmoothD](http://avisynth.nl/index.php/SmoothD)との違いは、quantを全体に一律に適用するのではなく、MPEG2ソースのQPテーブルから値を取得して、ブロック単位で適用する強さを可変にしているところ。[元論文](http://www.utdallas.edu/~aria/papers/vlsisp99.pdf)では、quantはソースと同じ値にするのが最もきれいになると述べられており、FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)はそのように実装されているが、AviSynthのSmoothDやその派生フィルタは、ソースのQP値を使わないで一律に適用してしまうため、いわば"不完全なフィルタ"となっている。KDeblockは、ソースのQP値を使って圧縮具合に応じて適用する強さを変える"完全なフィルタ"となっている。
 
 FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)も同様にソースのQP値を使う"完全なフィルタ"だが、パラメータが少ない。KDeblockはBフレームのQP値考慮割合や、適用するQP値のしきい値、全体的な強度などがパラメータで設定できるようになっている。
 
