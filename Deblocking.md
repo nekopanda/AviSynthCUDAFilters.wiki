@@ -42,7 +42,7 @@ FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)も同様にソース�
 - CUDA対応: Yes
 
 ## ShowQP(clip, bool "nonb")
-ソースクリップのQP値をフレームデータに変換する。QPテーブルを画像として見ることができる。
+ソースクリップのQP値をフレームデータに変換する。QPテーブルを画像として見ることができる。QP値は16x16ブロックごとに値が1つあるので、クリップのサイズは、ソースクリップのサイズが(width,height)だと(ceil(width/16),ceil(height/16))になることに注意。
 
 - CUDA対応: Yes
 - clip
