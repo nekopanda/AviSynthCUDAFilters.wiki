@@ -36,3 +36,21 @@ FFmpegの[spp](https://ffmpeg.org/ffmpeg-filters.html#spp)も同様にソース�
     - 1: ソースのQP値を使っているか、qp指定されたか、無効化されたかを左上に表示する
     - 2: QP値がしきい値以上のブロックを青く表示する。
 
+## QPClip(clip)
+ソースクリップからQP値だけを取り出したクリップを返す。QP値はデータ量が小さいので、使い方によっては使用メモリ量を削減できる。
+
+- CUDA対応: Yes
+
+## ShowQP(clip, bool "nonb")
+ソースクリップのQP値をフレームデータに変換する。QPテーブルを画像として見ることができる。
+
+- CUDA対応: Yes
+- clip
+  - ソースクリップ
+- bool nonb = false
+  - trueにすると、直前のBフレーム以外のフレームのQP値をフレームデータに変換する。（falseだと、Bフレームも含めそのフレームのQP値）
+
+## FrameType(clip)
+フレームタイプを返す。ScriptClip等で使う実行時フィルタである。タイプはFFmpegの[AVPictureType](https://www.ffmpeg.org/doxygen/4.0/avutil_8h_source.html#l00272)に準拠。(I=1,P=2,B=3)
+
+※これらのフィルタはAmatsukazeのAMTSourceが返すフレームのプロパティに依存しているので、AmatsukazeのAMTSourceが返すクリップ以外では使えないことに注意
