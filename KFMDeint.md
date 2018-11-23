@@ -61,10 +61,10 @@ KFMDeint(mode=0, pass=1, cuda=true)
 LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=2, cuda=true)
 ```
-pass=3で
+pass=3で、フレームを取得
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
-KFMDeint(mode=0, pass=2, cuda=true)
+KFMDeint(mode=0, pass=3, cuda=true)
 ```
 
 
