@@ -1,5 +1,7 @@
 KFM(KFM.dll)のシーンチェンジ周辺のフレーム置き換えフィルタ
 
+[ちょっとだけ](http://tyottoenc.blog.fc2.com/)さんの[DecombUCF](http://tyottoenc.blog.fc2.com/blog-entry-9.html)を参考に、シーンチェンジをマージしたり、CUDA化したりしたフィルタ。
+
 ## KNoiseClip(clip, clip, int "nmin_y", int "range_y", int "nmin_uv", int "range_uv")
 DecombUCF用ノイズ解析前処理フィルタ
 * clip
