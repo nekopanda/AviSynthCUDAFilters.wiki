@@ -9,11 +9,11 @@ KFMDeint([KFMDeint.avsi]())はKFMとKTGMCを使ったインターレース解除
     * 0: VFR
     * 1: QTGMCによる60fps
     * 2: KFMによる24fps
-    * 3: 24/30/60fpsの3clipモード
+    * 3: 24/30/60fpsの3クリップモード
     * 4: VFR(60fps出力)
+  * mode=3は、24p,30p,60pの3クリップを返す。（正確には、引数にfpsを渡すと該当クリップを返す関数を返す。）
 
-mode=3で使うと24p,30p,60pの3クリップを返す。（正確には、引数にfpsを渡すと該当クリップを返す関数を返す。）
-
+#### mode=3の例
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
 c = KFMDeint(mode=3, cuda=true)
