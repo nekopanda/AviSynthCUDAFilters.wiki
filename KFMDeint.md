@@ -1,4 +1,4 @@
-KFMDeint([KFMDeint.avsi]())はKFMとKTGMCを使ったインターレース解除フィルタ。内部で[逆テレシネ](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/Inverse-Telecine-Filters)、[QTGMCの補間](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/QTGMC-Supplemental-Filter)、[シーンチェンジ周辺のフレーム置き換え(DecombUCF)](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/DecombUCF)、KTGMC、KSMDegrainを呼んでいる。
+KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/master/TestScripts/KFMDeint.avsi))はKFMとKTGMCを使ったインターレース解除フィルタ。内部で[逆テレシネ](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/Inverse-Telecine-Filters)、[QTGMCの補間](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/QTGMC-Supplemental-Filter)、[シーンチェンジ周辺のフレーム置き換え(DecombUCF)](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/DecombUCF)、KTGMC、KSMDegrainを呼んでいる。
 
 ### KFMDeint(clip src, int "mode", int "pass", string "preset", float "thswitch", bool "ucf", bool "nr", bool "svp", string "filepath", bool "cuda", int "dev", int "threads", bool "show")
 
