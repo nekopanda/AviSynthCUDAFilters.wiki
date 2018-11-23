@@ -49,6 +49,26 @@ KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/m
 * bool show = false
   * 左上に情報を表示する
 
+#### マルチパスによるVFR化の例
+まず、pass=1を実行（以下のスクリプトを最後のフレームまで実行する）
+```
+LWLibavVideoSource("ソースパス").OnCPU(2)
+KFMDeint(mode=0, pass=1, cuda=true)
+```
+これで、kfmdeint.result.datが出力される。
+次にpass=2を実行（以下のスクリプトを最後のフレームまで実行する）
+```
+LWLibavVideoSource("ソースパス").OnCPU(2)
+KFMDeint(mode=0, pass=2, cuda=true)
+```
+pass=3で
+```
+LWLibavVideoSource("ソースパス").OnCPU(2)
+KFMDeint(mode=0, pass=2, cuda=true)
+```
+
+
+
 #### mode=3の例
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
