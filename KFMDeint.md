@@ -1,6 +1,16 @@
-# KFMDeint
+KFMDeint([KFMDeint.avsi]())はKFMとKTGMCを使ったインターレース解除フィルタ。内部で[逆テレシネ](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/Inverse-Telecine-Filters)、[QTGMCの補間](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/QTGMC-Supplemental-Filter)、[シーンチェンジ周辺のフレーム置き換え(DecombUCF)](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/DecombUCF)、KTGMC、KSMDegrainを呼んでいる。
 
-KFMを使ったインタレース解除。
+### KFMDeint(clip src, int "mode", int "pass", string "preset", float "thswitch", bool "ucf", bool "nr", bool "svp", string "filepath", bool "cuda", int "dev", int "threads", bool "show")
+
+* clip src
+  * ソースクリップ（インターレース）
+* int mode = 0
+  * 処理モード。以下の値が使用可能
+    * 0: VFR
+    * 1: QTGMCによる60fps
+    * 2: KFMによる24fps
+    * 3: 24/30/60fpsの3clipモード
+    * 4: VFR(60fps出力)
 
 mode=3で使うと24p,30p,60pの3クリップを返す。（正確には、引数にfpsを渡すと該当クリップを返す関数を返す。）
 
