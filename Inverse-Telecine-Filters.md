@@ -175,8 +175,8 @@ KTelecineクリップの縞部分をbobクリップに置き換え
 * clip
   * KContainsCombeクリップ
 
-## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", int "mode", bool "show", bool "showflag")
-60pフレームと24pフレームを切り替える。出力は60p固定。
+## KFMSwitch(clip, clip, clip, clip, clip, clip "ucfclip", float "thresh", int "mode", string "filepath", bool "show", bool "showflag")
+60pフレームと30pフレームと24pフレームを切り替える。出力は60p固定。
 * CUDA対応: Yes
 * clip
   * 60pクリップ
@@ -203,7 +203,19 @@ KTelecineクリップの縞部分をbobクリップに置き換え
   * 1: フレームにフレーム継続時間を付加して出力(VFR用)
   * 2: フレーム継続時間のみ出力(VFR用)
   * デフォルト: 0
+* string filepath = "kfmswitch"
+  * VFR情報出力ファイルパス
+    * タイムコードは filepath + "timecode.txt" に、フレーム継続時間は filepath + "duration.txt" に出力される。
 * bool show = false
   * 判定結果を左上に表示する
 * bool showflag = false
   * 24p/30p判定されたフレームで、60pフレームから取得される部分を青く表示する。（CUDA非対応）
+
+## KFMDecimate(clip, string "filepath")
+フレーム継続時間を元に60pクリップから有効フレームのみ抽出。
+* CUDA対応: Yes
+* clip
+  * 60pクリップ
+* string filepath = "kfmswitch"
+  * KFMSwitchの出力したVFR情報ファイルのパス
+    * VFR情報のうちフレーム継続時間（filepath + "duration.txt"）を読む
