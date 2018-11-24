@@ -36,10 +36,10 @@ KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/m
 * bool svp = false
   * [SVP](https://www.svp-team.com/wiki/Main_Page/jp)によるフレーム補間を有効にするか
 * string filepath = "kfmdeint"
-  * マルチパス使用時の中間ファイル出力パス。中間ファイル名は以下のようになる（**kfmdeint**の部分が`filepath`で指定した名前に置き換わる。）
-    * テレシネパターン解析結果(pass=1の出力): **kfmdeint**.result.dat
-    * フレーム継続時間(pass=2の出力): **kfmdeint**.duration.txt
-    * タイムコード(pass=2の出力): **kfmdeint**.timecode.txt
+  * マルチパス使用時の中間ファイル出力パス。中間ファイル名は以下のようになる（ _kfmdeint_ の部分が`filepath`で指定した名前に置き換わる。）
+    * テレシネパターン解析結果(pass=1の出力): _kfmdeint_.result.dat
+    * フレーム継続時間(pass=2の出力): _kfmdeint_.duration.txt
+    * タイムコード(pass=2の出力): _kfmdeint_.timecode.txt
 * bool cuda = false
   * CUDAで処理するか
 * int dev = 0
@@ -50,23 +50,24 @@ KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/m
   * 左上に情報を表示する
 
 #### マルチパスによるVFR化の例
-まず、pass=1を実行（以下のスクリプトを最後のフレームまで実行する）
+まず、pass=1を実行（以下のクリップを最後のフレームまで実行する）
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=1, cuda=true)
 ```
-これで、kfmdeint.result.datが出力される。
-次にpass=2を実行（以下のスクリプトを最後のフレームまで実行する）
+これで、 _kfmdeint_.result.datが出力される。
+次にpass=2を実行（以下のクリップを最後のフレームまで実行する）
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=2, cuda=true)
 ```
-pass=3で、フレームを取得
+これで、 _kfmdeint_.duration.txtと _kfmdeint_.timecode.txtが出力される。
+次にpass=3でエンコード
 ```
 LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=3, cuda=true)
 ```
-
+エンコード結果に _kfmdeint_.timecode.txtを反映させればVFR化が完了する。
 
 
 #### mode=3の例
