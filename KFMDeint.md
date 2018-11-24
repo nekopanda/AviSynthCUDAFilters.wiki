@@ -67,7 +67,7 @@ KFMDeint(mode=0, pass=2, cuda=true)
 LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=3, cuda=true)
 ```
-エンコード結果に _kfmdeint_.timecode.txtを反映させればVFR化が完了する。
+エンコード結果に _kfmdeint_.timecode.txtを反映させればVFR化が完了。
 
 
 #### mode=3の例
