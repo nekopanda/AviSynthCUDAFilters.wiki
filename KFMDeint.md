@@ -35,6 +35,7 @@ KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/m
   * KSMDegrainによるノイズリダクションを有効にするか
 * bool svp = false
   * [SVP](https://www.svp-team.com/wiki/Main_Page/jp)によるフレーム補間を有効にするか
+  * SVPをサポートするmodeは2,4のみ。mode=2の場合、補完された60fpsクリップが返る
 * string filepath = "kfmdeint"
   * マルチパス使用時の中間ファイル出力パス。中間ファイル名は以下のようになる（ _kfmdeint_ の部分が`filepath`で指定した名前に置き換わる。）
     * テレシネパターン解析結果(pass=1の出力): _kfmdeint_.result.dat
@@ -68,7 +69,6 @@ LWLibavVideoSource("ソースパス").OnCPU(2)
 KFMDeint(mode=0, pass=3, cuda=true)
 ```
 エンコード結果に _kfmdeint_.timecode.txtを反映させればVFR化が完了。
-
 
 #### mode=3の例
 ```
