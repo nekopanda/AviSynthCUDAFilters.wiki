@@ -35,6 +35,7 @@ KFMDeint([KFMDeint.avsi](https://github.com/nekopanda/AviSynthCUDAFilters/blob/m
   * KSMDegrainによるノイズリダクションを有効にするか
 * bool svp = false
   * [SVP](https://www.svp-team.com/wiki/Main_Page/ja)によるフレーム補間を有効にするか
+  * [Avisynth and Vapoursynth plugins](https://www.svp-team.com/wiki/Download#libs)が必要
   * SVPをサポートするmodeは2,4のみ。mode=2の場合、補完された60fpsクリップが返る
 * string filepath = "kfmdeint"
   * マルチパス使用時の中間ファイル出力パス。中間ファイル名は以下のようになる（ _kfmdeint_ の部分が`filepath`で指定した名前に置き換わる。）
