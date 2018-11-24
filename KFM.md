@@ -1,6 +1,6 @@
 KFM(KFM.dll)は、Amatsukaze用に実装したフィルタ郡。各フィルタのドキュメントは以下を参照。
 
-* [KFMDeint](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/KFMDeint/_edit)
+* [KFMDeint](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/KFMDeint)
 * [QTGMCの補間](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/QTGMC-Supplemental-Filter)
 * [逆テレシネ](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/Inverse-Telecine-Filters)
 * [シーンチェンジ周辺のフレーム置き換え(DecombUCF)](https://github.com/nekopanda/AviSynthCUDAFilters/wiki/DecombUCF)
