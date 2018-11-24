@@ -51,10 +51,6 @@ QTGMCのCUDA版です。引数は基本的にQTGMCと同じです。対応状況
   * KTGMC_MAnalyze１回の呼び出しで処理するフレーム数
   * 画像サイズやブロックサイズによっては、１フレームだけだと並列数が足りなくて、性能が落ちることがあるので、複数枚まとめて処理するようになってます。
 
-### KNNEDI3(...)
-NNEDI3のCUDA版です。引数はNNEDI3と同じです。CPU処理にも対応しているので、CPU側で呼び出せばNNEDI3と同じ動作をします。
-
-
 ### KTGMC制限
 
 今のところ、対応フォーマットはYV12(8bit)のみです。
@@ -78,6 +74,14 @@ EDIはNNEDI3にしか対応していません。Preset="Faster"でSourceMatchに
 内部の処理は順方向にフレームが取得されるのに最適化されているので、
 エディタで戻ったりする動作は遅いかもしれません。
 
+### KNNEDI3(...)
+NNEDI3のCUDA版です。引数はNNEDI3と同じです。CPU処理にも対応しているので、CPU側で呼び出せばNNEDI3と同じ動作をします。
+
+### KNNEDI3制限
+
+field=-2,dh=falseでしかテストしていないので他は多分動かないと思います。RGBやYUY2には対応していません。YUV planarなら動くと思いますが、YV12以外試していません。内部演算はint16/floatあるうちint16しか対応していないので16bitは確実に動きません。15bitまでなら動くかもしれません。fapprox&2指定がないとfloat演算になるので動きません。pscrnは2以上のみ対応です。optとthreadsオプションはCUDA動作では関係ありません。
+
+
 ### KSMDegrain制限
 
 以下の引数は以下の値のみ可能
@@ -85,7 +89,3 @@ EDIはNNEDI3にしか対応していません。Preset="Faster"でSourceMatchに
 * tr: 1,2
 * pel: 1,2
 * blksize: 8,16,32
-
-### KNNEDI3制限
-
-field=-2,dh=falseでしかテストしていないので他は多分動かないと思います。RGBやYUY2には対応していません。YUV planarなら動くと思いますが、YV12以外試していません。内部演算はint16/floatあるうちint16しか対応していないので16bitは確実に動きません。15bitまでなら動くかもしれません。fapprox&2指定がないとfloat演算になるので動きません。pscrnは2以上のみ対応です。optとthreadsオプションはCUDA動作では関係ありません。
